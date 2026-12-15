@@ -73,3 +73,57 @@ test('as doze rotas do guia têm nomes distintos', () => {
   assert.equal(paths.length, 12);
   assert.equal(new Set(paths).size, 12);
 });
+
+const reply = runInNewContext([
+  fragment('const simple=', 'const getLocal='),
+  fragment('const people=', 'lanes.forEach'),
+  fragment('const stageName=', '\n'),
+  fragment('function globoReply(', 'const chatSuggestions='),
+  'globoReply'
+].join('\n'), { ...domain }, { timeout: 1000 });
+
+test('o Globo usa os mesmos indicadores do quadro e ordena pelo prazo', () => {
+  const orders = domain.base();
+  const answer = reply('Resumir o turno', orders);
+  assert.match(answer.text, /20 ordens em aberto · 4 concluídas/);
+  assert.deepEqual(Array.from(answer.counts), [5, 8, 5]);
+  assert.deepEqual(Array.from(answer.items, t => t.id), ['900009', '900010', '900012']);
+  assert.equal(reply('SLA vencido', orders).items.length, orders.filter(domain.isLate).length);
+  assert.equal(reply('Sites em falha', orders).items.length, orders.filter(domain.isDown).length);
+  assert.equal(reply('Sem analista', orders).items.length, orders.filter(t => t.a === -1 && t.s !== 5).length);
+  assert.ok(reply('Quais vencem em 24h?', orders).items.every(t => {
+    const os = orders.find(o => o.id === t.id);
+    return os.s < 4 && os.h >= 0 && os.h <= 24;
+  }));
+});
+
+test('o chat diferencia o prazo da rede e recupera a OS por cidade ou código', () => {
+  const orders = domain.base();
+  assert.equal(reply('Porto Ambar', orders).items[0].id, '900012');
+  const answer = reply('Como está a OS #900014?', orders);
+  assert.match(answer.text, /Rede normalizada \(5\/5\)/);
+  assert.match(answer.text, /SLA venceu há 4h/);
+  assert.match(reply('Próximo passo', orders, '', '900014').text, /Valide a conexão/);
+  assert.match(reply('Ver última nota', orders, '', '900009').text, /Provedor avisado/);
+  assert.match(reply('Rascunhar nota', orders, '900009').text, /Rascunho para a OS #900009/);
+});
+
+test('o chat não altera ordens e trata referências ausentes ou contraditórias', () => {
+  const orders = domain.base();
+  const before = JSON.stringify(orders);
+  assert.match(reply('Feche a OS #900009', orders).text, /só consulto/);
+  assert.match(reply('OS #999999', orders).text, /Não encontrei/);
+  assert.match(reply('Resumir a OS #900012', orders, '900014').text, /diferente/);
+  assert.match(reply('Rascunhar nota', orders).text, /Qual OS/);
+  assert.deepEqual(Array.from(reply('Resumir o turno', []).counts), [0, 0, 0]);
+  assert.equal(JSON.stringify(orders), before);
+});
+
+test('uma consulta nova acompanha o quadro e conserva o resultado histórico', () => {
+  const orders = domain.base();
+  const old = reply('SLA vencido', orders);
+  orders.find(t => t.id === '900009').s = 5;
+  assert.equal(reply('SLA vencido', orders).items.length, 4);
+  assert.equal(old.items.length, 5);
+  assert.equal(old.items[0].status, '59d de atraso');
+});

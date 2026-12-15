@@ -1,10 +1,10 @@
 # Redesign GTS · Kanban de chamados
 
-**[Abrir demonstração online](https://lucazolvr.github.io/redesigngts/)** · [Ir direto ao Kanban](https://lucazolvr.github.io/redesigngts/#quadro) · [Explorar o Design System](https://lucazolvr.github.io/redesigngts/#design-system)
+**[Abrir demonstração online](https://lucazolvr.github.io/redesigngts/)** · [Ir direto ao Kanban](https://lucazolvr.github.io/redesigngts/#quadro) · **[Conversar com o Globo IA](https://lucazolvr.github.io/redesigngts/#chat)** · [Explorar o Design System](https://lucazolvr.github.io/redesigngts/#design-system)
 
 **Como distinguir uma escola sem conexão de uma ordem de serviço que continua aberta depois que a rede voltou?** O Conecta é um protótipo de atendimento escolar que separa três sinais no cartão de cada ordem de serviço (OS) — prioridade, prazo e recuperação da rede.
 
-O projeto reúne um **Kanban interativo**, um **estudo de caso de UX** e um **Design System** no mesmo arquivo HTML. Funciona localmente, sem instalação de pacotes ou conexão com um servidor de atendimento.
+O projeto reúne um **Kanban interativo**, o **chat demonstrativo do Globo**, um **estudo de caso de UX** e um **Design System** no mesmo arquivo HTML. Funciona localmente, sem instalação de pacotes ou conexão com um servidor de atendimento.
 
 ![Comparação ilustrada da OS de Vila Aurora. À esquerda, o prazo ocupa uma faixa vertical. À direita, a falha ganha destaque, a recuperação aparece junto ao provedor e o atraso fica no rodapé.](docs/comparativo.svg)
 
@@ -14,7 +14,7 @@ O projeto reúne um **Kanban interativo**, um **estudo de caso de UX** e um **De
 
 ## Como executar
 
-**Opção rápida.** Baixe o [ZIP do projeto](https://github.com/lucazolvr/redesigngts/archive/refs/heads/main.zip), extraia a pasta e abra `index.html` em um navegador moderno. Na visão geral, selecione **Abrir Kanban**. A fonte, os ícones e a comparação estão incorporados ao HTML.
+**Opção rápida.** Baixe o [ZIP do projeto](https://github.com/lucazolvr/redesigngts/archive/refs/heads/main.zip), extraia a pasta e abra `index.html` em um navegador moderno. Na visão geral, selecione **Abrir Kanban**. A fonte, os ícones, o mascote e a comparação estão incorporados ao HTML.
 
 **Para desenvolvimento.** Com Git e Python 3 instalados, execute os comandos abaixo na mesma janela do terminal.
 
@@ -30,10 +30,24 @@ No Windows, se o comando `python` estiver indisponível, use `py -m http.server 
 | --- | --- |
 | Comparativo do redesign | [Visão geral](http://127.0.0.1:8000/#visao-geral) |
 | Quadro de chamados | [Kanban](http://127.0.0.1:8000/#quadro) |
+| Assistente de chamados | [Globo IA](http://127.0.0.1:8000/#chat) |
 | Ocorrência do estudo de caso | [OS 900009](http://127.0.0.1:8000/#os-900009) |
 | Biblioteca visual | [Design System](http://127.0.0.1:8000/#design-system) |
 
 Use **Ctrl + C** no terminal para encerrar o servidor. Para avaliar persistência e cópia de conteúdo, prefira o servidor local e mantenha o mesmo endereço entre as sessões.
+
+## Globo IA
+
+[Abra a conversa](https://lucazolvr.github.io/redesigngts/#chat) pelo mascote da GTSnet no cabeçalho do guia ou no menu do Kanban. O chat simula um assistente de triagem. Ele usa regras locais e os dados do quadro inteiro, inclusive quando há filtros ativos. Nenhuma pergunta é enviada a um serviço de IA.
+
+### Teste durante uma passagem de turno
+
+1. Selecione **Resumir o turno**. Na base inicial, há 20 ordens abertas. Clique em **SLA vencido** para ver as cinco atrasadas.
+2. Digite **Como está a OS #900014?**. Confira por que os 5/5 equipamentos normalizados ainda aparecem ao lado de um atraso de 4 horas. Clique na ficha e feche para voltar à conversa.
+3. Escolha **Próximo passo**. O Globo considera a última OS consultada e sugere validar a conexão com a escola.
+4. Use **Vincular OS**, procure **Vila Aurora** e selecione a #900009. Envie sem texto para receber o resumo. Escolha **Rascunhar nota** e revise o texto antes de copiar. A consulta não grava nada na ficha.
+
+**Enter** envia e **Shift + Enter** cria uma linha. Em **Conversas**, busque, retome ou exclua o histórico. São mantidas até 12 conversas de 30 perguntas cada neste navegador. Cada resposta retrata o momento da consulta. Pergunte novamente para ver alterações no quadro. Use apenas dados fictícios.
 
 ## Roteiro de avaliação
 
@@ -100,7 +114,7 @@ A etapa também pode ser alterada no painel sem arrastar o cartão. Para transfe
 
 ## Dados e limites
 
-- **Persistência.** O navegador guarda ordens, preferências e a última agenda em `localStorage`. Outra origem ou outro navegador terá uma base independente. Um link de OS identifica o registro, sem transportar edições.
+- **Persistência.** O navegador guarda ordens, conversas, preferências e a última agenda em `localStorage`. Outra origem ou outro navegador terá uma base independente. Um link de OS identifica o registro, sem transportar edições.
 - **Indicadores.** O cabeçalho considera a base inteira. O resumo do quadro reflete os filtros. Na carga inicial, 5 das 20 ordens abertas estão vencidas. As paralisadas entram apenas no denominador do SLA.
 - **Simulação.** Prazos são saldos estáticos. Não há autenticação, API, sincronização de equipe, telemetria de rede ou envio de mensagens. Use apenas dados fictícios.
 - **Exportação.** O CSV contém a seleção ou o resultado filtrado. A opção **Baixar HTML** exporta o protótipo inicial. Quem recebe esse arquivo não recebe as alterações guardadas no navegador.
@@ -114,9 +128,9 @@ A etapa também pode ser alterada no painel sem arrastar o cartão. Para transfe
 | [DESIGN.md](DESIGN.md) | Referência de estilos, componentes, pontos de quebra e revisão visual |
 | [PRODUCT.md](PRODUCT.md) | Público, escopo, regras e cenários de aceitação |
 | [docs/comparativo.svg](docs/comparativo.svg) | Ilustração do antes e depois exibida neste README |
-| [tests/kanban.test.mjs](tests/kanban.test.mjs) | Verificações de sintaxe, dados, SLA, medidor e rotas do guia |
+| [tests/kanban.test.mjs](tests/kanban.test.mjs) | Verificações de sintaxe, dados, SLA, medidor, rotas do guia e consultas do Globo |
 
-Para editar a interface, procure `card()`, `meter()` e `orderForm()` em `index.html`. As ordens iniciais ficam em `demo` e as páginas do guia em `pages`. Ao alterar um ponto de quebra, confira também `calc()` e a tabela correspondente em [DESIGN.md](DESIGN.md).
+Para editar a interface, procure `card()`, `meter()` e `orderForm()` em `index.html`. As respostas do assistente são calculadas por `globoReply()`. As ordens iniciais ficam em `demo` e as páginas do guia em `pages`. Ao alterar um ponto de quebra, confira também `calc()` e a tabela correspondente em [DESIGN.md](DESIGN.md).
 
 ### Testes
 
@@ -129,6 +143,8 @@ node --test tests/kanban.test.mjs
 Para revisar uma mudança visual, execute o roteiro de avaliação nos dois temas, alterne a densidade, teste a navegação por teclado e verifique a lista em largura reduzida. Os testes automatizados cobrem regras isoladas. Interação, foco e legibilidade precisam de revisão no navegador.
 
 ## Referências e créditos
+
+- O [Globo da GTSnet](https://gtsnet.com.br/) usa as cenas vetoriais **Boas-vindas** e **Suporte técnico** do kit fornecido para o projeto. A primeira toca uma vez ao abrir a tela, respeitando a preferência de movimento reduzido. Um quadro estático da segunda identifica as respostas. A inclusão do mascote nesta demonstração não concede licença de uso da marca.
 
 - [Jakob Nielsen · 10 Usability Heuristics](https://www.nngroup.com/articles/ten-usability-heuristics/) e [Progressive Disclosure](https://www.nngroup.com/articles/progressive-disclosure/) orientam a análise da hierarquia e das ações secundárias.
 - [IBM Carbon · Spacing](https://carbondesignsystem.com/elements/spacing/overview/) apresenta uma abordagem para escalas de espaçamento.

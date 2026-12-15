@@ -2,6 +2,12 @@
 name: Ordens de serviço
 description: Kanban de conectividade escolar nos temas claro e escuro.
 colors:
+  globo: '#b94508'
+  globo-dark: '#ffad71'
+  globo-tint: '#fff3e9'
+  globo-tint-dark: '#392820'
+  globo-send: '#e65109'
+  globo-send-dark: '#db4e07'
   accent: '#2563eb'
   accent-dark: '#3263d8'
   on-accent: '#ffffff'
@@ -311,6 +317,24 @@ As tags têm extremidades arredondadas. Os raios medem 9 px nos comandos, 12 px 
 
 ## Components
 
+### Globo IA e identidade do assistente
+
+Na tela [Globo IA](https://lucazolvr.github.io/redesigngts/#chat), a cena de boas-vindas da GTSnet apresenta o personagem em 3,8 s. Ela toca uma vez e respeita `prefers-reduced-motion`. Nas respostas, a imagem estática com fone e o título “Globo IA” identificam o autor. O balão do usuário fica à direita. A posição, o nome e a forma distinguem os interlocutores sem depender da cor.
+
+| Elemento | Medida ou estado | Efeito esperado e verificação |
+| --- | --- | --- |
+| Entrada no guia e no quadro | Mascote de 23 px dentro do botão | O mesmo rosto identifica o acesso nas duas áreas. Confira o nome acessível com o menu recolhido |
+| Área da conversa | Até 744 px de largura | Alinha a pergunta, a resposta e as fichas. Em 320 px, confira a quebra do nome da escola e a visibilidade do número |
+| Campo de texto | 16 px, laterais internas de 14 px, raio de 23 px na abertura | O texto cresce até 150 px ou 23% da altura disponível. A conversa continua rolável com o campo visível |
+| Envio | Círculo de 40 × 40 px | O envio fica disponível com texto ou uma OS vinculada. Sem texto, o Globo resume a ficha |
+| Sugestões | 38 px de altura mínima, 42 px em larguras de até 720 px | Quatro consultas demonstram o vocabulário aceito. Em telas pequenas, duas colunas reduzem o deslocamento horizontal |
+| Resumo e fichas | Três indicadores e até três fichas iniciais | Cada contagem abre a consulta correspondente. Em uma lista maior, “Ver mais” revela o restante |
+| Histórico | Busca, retomada e confirmação de exclusão | O usuário pode rever a decisão anterior e consultar a ficha atual. Excluir a conversa preserva a OS |
+
+O laranja identifica a área de conversa. Use `--globo` para texto, `--globo-tint` para a seleção e `--globo-send` para o envio. O prazo vencido mantém o vermelho e um rótulo de atraso. A exportação de tokens inclui as variáveis dos dois temas.
+
+O aviso de simulação explica que os dados são locais. Diante de uma ordem desconhecida ou de dois números conflitantes, o chat orienta a corrigir a referência. Um rascunho pode ser copiado e revisado. Apenas o painel da OS permite salvar mudanças.
+
 ### Barra do cabeçalho
 
 Os indicadores Fora do SLA, Sites em falha e SIMET parado mantêm os valores visíveis e mostram o nome ao receber foco ou ao passar o ponteiro. Cada um filtra o quadro. Em telas estreitas, um toque abre a lista de ações.
@@ -355,6 +379,7 @@ A entrada do projeto abre a visão geral. O menu lateral separa o estudo de UX d
 
 | Endereço | Leitura ou ação |
 | --- | --- |
+| #chat | Conversar com o Globo, vincular uma OS e revisar o histórico local |
 | #visao-geral | Comparar cartão e quadro, ampliar a reconstrução e abrir a ocorrência de Vila Aurora |
 | #estudo-de-caso | Reproduzir a triagem e a passagem de turno |
 | #decisoes | Revisar doze decisões e as dez heurísticas de Nielsen |
