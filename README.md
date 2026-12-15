@@ -1,5 +1,7 @@
 # Redesign GTS · Kanban de chamados
 
+**[Abrir demonstração online](https://lucazolvr.github.io/redesigngts/)** · [Ir direto ao Kanban](https://lucazolvr.github.io/redesigngts/#quadro) · [Explorar o Design System](https://lucazolvr.github.io/redesigngts/#design-system)
+
 **Como distinguir uma escola sem conexão de uma ordem de serviço que continua aberta depois que a rede voltou?** O Conecta é um protótipo de atendimento escolar que separa três sinais no cartão de cada ordem de serviço (OS) — prioridade, prazo e recuperação da rede.
 
 O projeto reúne um **Kanban interativo**, um **estudo de caso de UX** e um **Design System** no mesmo arquivo HTML. Funciona localmente, sem instalação de pacotes ou conexão com um servidor de atendimento.
