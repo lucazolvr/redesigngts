@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 448" width="1120" height="448" role="img" aria-labelledby="title desc" font-family="Arial, Helvetica, sans-serif">
+  <title id="title">Redesign GTS · comparação da OS fictícia 900009</title>
+  <desc id="desc">O cartão antigo de Vila Aurora usa uma faixa vermelha para o prazo. O novo reúne provedor e fração 0/1, destaca a falha e informa os 59 dias de atraso no rodapé.</desc>
+  <defs>
+    <pattern id="dots" patternUnits="userSpaceOnUse" width="16" height="16"><circle cx="4" cy="4" r="1.2" fill="#abb7d4" opacity=".42"/></pattern>
+  </defs>
+  <rect width="1120" height="448" fill="#f4f5f7" rx="18"/>
+  <path d="M560 0H1102Q1120 0 1120 18V430Q1120 448 1102 448H560Z" fill="#eaf1ff"/>
+  <rect width="1120" height="448" fill="url(#dots)" rx="18"/>
+  <g font-weight="bold" font-size="15" letter-spacing="1">
+    <text x="28" y="35" fill="#565a68">ANTES</text>
+    <text x="588" y="35" fill="#245dd4">DEPOIS</text>
+  </g>
+  <g transform="translate(133 39)">
+    <rect x="0" y="5" width="294" height="370" rx="14" fill="#d1d5db"/>
+    <rect width="294" height="370" rx="14" fill="#1e1a17"/>
+    <path d="M14 0H55V370H14Q0 370 0 356V14Q0 0 14 0" fill="#d7272c"/>
+    <g fill="white" text-anchor="middle" font-weight="bold">
+      <text x="28" y="183" font-size="21">59d</text>
+      <text x="28" y="201" font-size="12">atraso</text>
+    </g>
+    <g transform="translate(68 0)" font-size="14">
+      <text y="25" fill="#d6d1cb">INEP 00000009</text>
+      <text x="148" y="25" fill="#ff888e">Urgente</text>
+      <text y="48" fill="#ffcc64" font-weight="bold">OS #900009</text>
+      <text x="114" y="48" fill="#cdc5c0">14/12  08:32</text>
+      <text y="71" fill="#bbb4ae">Últ. nota 14/12 11:09</text>
+      <path d="M-13 86H226M-13 250H226" stroke="#413c37"/>
+      <text y="112" fill="#fff" font-size="18" font-weight="bold">Link de internet off</text>
+      <text y="136" fill="#ded9d5">ESCOLA FAROL DO SUL</text>
+      <text y="156" fill="#c1b8b2">Vila Aurora, CE</text>
+      <rect y="170" width="138" height="26" rx="5" fill="#173324" stroke="#358359"/>
+      <text x="9" y="188" fill="#82e3a7">Equipe escolar 09</text>
+      <text y="219" fill="#ff969b">Escalado</text>
+      <text y="239" fill="#dad2ce">+ Tag       + Nota</text>
+      <text y="274" fill="#ff858c">Não normalizado 0/1</text>
+      <rect y="285" width="211" height="5" rx="2" fill="#572b2d"/>
+      <text y="314" fill="#ddd6d1">FIBRA DEMO</text>
+      <text y="347" fill="#fff">Davi Vale</text>
+      <text x="153" y="347" fill="#ddd6d1">13 notas</text>
+    </g>
+  </g>
+  <g transform="translate(643 65)">
+    <rect y="6" width="394" height="318" rx="16" fill="#d4e0f6"/>
+    <rect width="394" height="318" rx="16" fill="#fff" stroke="#d5deee"/>
+    <g transform="translate(22 20)" font-size="16" fill="#535968">
+      <circle cx="16" cy="16" r="16" fill="#ffe8e9"/>
+      <path d="M9 23V19M14 23V15M19 23V11M24 23V7" stroke="#bd2c3b" stroke-width="3"/>
+      <text x="45" y="22">#900009</text>
+      <rect x="318" width="32" height="32" rx="8" fill="white" stroke="#c9ced7"/>
+      <path d="M326 16H342M334 8V24" stroke="#636772" stroke-width="2"/>
+      <text y="68" font-size="23" font-weight="bold" fill="#18191f">Link de internet off</text>
+      <text y="96" font-size="18">Escola Farol do Sul</text>
+      <text y="120">Vila Aurora, CE</text>
+      <rect y="136" width="92" height="27" rx="13" fill="#fce7ef"/>
+      <text x="12" y="155" fill="#a04363" font-size="15">Escalado</text>
+      <text x="102" y="155">+1</text>
+      <text x="147" y="155">Provedor avisado</text>
+      <text y="201" font-size="18" fill="#34363e">Fibra Demo</text>
+      <text x="350" y="201" text-anchor="end" fill="#34363e">0/1</text>
+      <rect y="214" width="350" height="5" rx="2.5" fill="#e6e8ec"/>
+      <path d="M0 237H350" stroke="#e6e7eb"/>
+      <circle cx="17" cy="266" r="17" fill="#eaf1ff"/>
+      <text x="17" y="271" font-size="13" text-anchor="middle" fill="#245dd4">DV</text>
+      <text x="44" y="272">Davi</text>
+      <text x="168" y="272">13 notas</text>
+      <circle cx="282" cy="266" r="10" stroke="#c42f3b" stroke-width="2" fill="none"/>
+      <path d="M282 259V266L287 269" fill="none" stroke="#c42f3b" stroke-width="2"/>
+      <text x="350" y="272" text-anchor="end" fill="#c42f3b" font-weight="bold">+59d</text>
+    </g>
+  </g>
+</svg>
