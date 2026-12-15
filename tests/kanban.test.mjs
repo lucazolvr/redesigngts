@@ -1,3 +1,5 @@
+import { gunzipSync } from 'node:zlib';
+import { createHash } from 'node:crypto';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -68,10 +70,11 @@ test('a barra deixa de ser segmentada acima de 28 dispositivos', () => {
   assert.match(domain.meter(15, 30), /width:50%/);
 });
 
-test('as doze rotas do guia têm nomes distintos', () => {
+test('as treze rotas do guia têm nomes distintos', () => {
   const paths = [...fragment('const pages=[', 'const page=k').matchAll(/\['\w+','([a-z-]+)'/g)].map(m => m[1]);
-  assert.equal(paths.length, 12);
-  assert.equal(new Set(paths).size, 12);
+  assert.equal(paths.length, 13);
+  assert.ok(paths.includes('animacoes'));
+  assert.equal(new Set(paths).size, paths.length);
 });
 
 const reply = runInNewContext([
@@ -126,4 +129,61 @@ test('uma consulta nova acompanha o quadro e conserva o resultado histórico', (
   assert.equal(reply('SLA vencido', orders).items.length, 4);
   assert.equal(old.items.length, 5);
   assert.equal(old.items[0].status, '59d de atraso');
+});
+
+const gallery = runInNewContext([
+  fragment('const globoScenes=[', 'const motionSymbol='),
+  fragment('function motionPoster(', 'function closeFilm('),
+  '({globoScenes, galleryHash, sceneAt, motionPoster})'
+].join('\n'), {}, {timeout:1000});
+const zipped = html.match(/<template id="globoPack">([^<]+)<\/template>/)[1];
+const originalWelcome = JSON.parse(script.match(/^const globoWelcome=(.+);$/m)[1]).replaceAll('linear 1 both', 'linear infinite both');
+const scenes = [originalWelcome, ...JSON.parse(gunzipSync(Buffer.from(zipped, 'base64')).toString('utf8'))];
+
+test('as 12 cenas têm destinos compartilháveis e instruções de uso próprias', () => {
+  const {globoScenes, galleryHash, sceneAt} = gallery;
+  assert.equal(globoScenes.length, 12);
+  assert.equal(new Set(globoScenes.map(s => s.use)).size, 12);
+  assert.equal(new Set(globoScenes.map(s => s.care)).size, 12);
+  for (const [i, s] of globoScenes.entries()) {
+    assert.equal(sceneAt(galleryHash(i)), i);
+    assert.ok(s.use && s.care && s.title && s.description && s.category);
+    assert.ok(s.duration > 0 && s.frame > 0 && s.frame < 1);
+  }
+  assert.equal(sceneAt('animacoes/suporte'), 9);
+  assert.equal(sceneAt('animacoes/desconhecida'), 0);
+});
+
+// SHA-256 dos arquivos originais em GTSnet-globo/svg, na ordem do kit.
+const kitHashes = [
+  '49ac7d26575bcfea5d025b8f38fe686ae87c9f8434da6f14d0ff76a461a90999',
+  '6dbff7f52c595fceceb5443f54497d380b6911e4f7982cc1da02b1dac2c28365',
+  'fab539d43f121fb1ac441096ce7480d72feb0508acf10814f0e6c2e1ce382f29',
+  '908ddcb2e50448a1ff1d9e53167bb86efea198a2e8e6f56f0b3d61859c104df2',
+  'eba6f9960b3b8593117e4333ffa8054aaf7f744e88cdd5f526cc3704d330c6a1',
+  'ba38007a3445fae9861a15b41cc4b5c838bfd91a14ba0c667959c05deb500600',
+  '69eefea2346e49bd1c2ca314367822482b04e261105418ee9d0eefe0bba0035c',
+  'd119dcac98e7684c2cb2f278216024491e00683b3e4a259c9952c0a7332f1233',
+  'd821183c6abccb66fd635e5b55234cba2bff08bac39344c046c0ed05c9f5527a',
+  '44ef66ff7ba5fb020e6c2c8e9632d2cd5bfffb1752a2b80c94eed39e4dbdafbd',
+  '7d59d04275be354f08fdd1bde57995e9f7522219e53e70e8a5786eb7ba178064',
+  'a47f823402388777531a8a6cd3fdb3c57f6a00cbabdc75893e8778a753702717'
+];
+test('o download de cada cena preserva o SVG animado do kit', () => {
+  assert.equal(scenes.length, 12);
+  scenes.forEach((svg, i) => {
+    const {duration} = gallery.globoScenes[i];
+    assert.equal(createHash('sha256').update(svg).digest('hex'), kitHashes[i]);
+    assert.ok(svg.includes(duration+'s linear infinite both') || svg.includes(duration.toFixed(1)+'s linear infinite both'));
+    assert.match(svg, /prefers-reduced-motion: no-preference/);
+    assert.doesNotMatch(svg, /<script|<foreignObject|<iframe|onload=|href=|@import/i);
+  });
+});
+test('as miniaturas mostram poses estáticas e preservam as formas de cada SVG', () => {
+  scenes.forEach((svg, i) => {
+    const still = gallery.motionPoster(svg, gallery.globoScenes[i].frame);
+    assert.doesNotMatch(still, /@keyframes|animation:/);
+    assert.match(still, /transform:matrix\(/);
+    assert.equal(still.split('</style>')[1], svg.split('</style>')[1]);
+  });
 });

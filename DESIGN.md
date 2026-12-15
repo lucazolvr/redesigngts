@@ -335,6 +335,29 @@ O laranja identifica a área de conversa. Use `--globo` para texto, `--globo-tin
 
 O aviso de simulação explica que os dados são locais. Diante de uma ordem desconhecida ou de dois números conflitantes, o chat orienta a corrigir a referência. Um rascunho pode ser copiado e revisado. Apenas o painel da OS permite salvar mudanças.
 
+### Animações do Globo
+
+[A galeria interativa](https://lucazolvr.github.io/redesigngts/#animacoes) mantém as 12 miniaturas paradas para facilitar a comparação. Só a cena escolhida se move. A prévia toca uma vez e volta à pose da miniatura. A repetição depende de uma escolha explícita. Com movimento reduzido, a cena espera o comando de reprodução.
+
+| Cena | Duração | Quando usar | Cuidado |
+| --- | --- | --- | --- |
+| [01 · Boas-vindas](https://lucazolvr.github.io/redesigngts/#animacoes) | 3,8 s | Primeira abertura do Globo IA | Mantenha o campo disponível desde o início. |
+| [02 · Consulta de cobertura](https://lucazolvr.github.io/redesigngts/#animacoes/cobertura) | 4,1 s | Pesquisa do endereço de uma escola | O marcador localiza o endereço. A cobertura depende da consulta. |
+| [03 · Conexão por fibra](https://lucazolvr.github.io/redesigngts/#animacoes/fibra) | 4,8 s | Confirmação de instalação pelo técnico | Confira a normalização da rede separadamente. |
+| [04 · Teste de velocidade](https://lucazolvr.github.io/redesigngts/#animacoes/velocidade) | 4,2 s | Apresentação da ferramenta de medição | Informe o valor medido em Mbps e identifique o ponteiro como ilustração. |
+| [05 · Sessão de cinema](https://lucazolvr.github.io/redesigngts/#animacoes/cinema) | 4,6 s | Apresentação de um benefício de streaming | Em incidentes de vídeo, priorize o diagnóstico. |
+| [06 · Modo gamer](https://lucazolvr.github.io/redesigngts/#animacoes/gamer) | 4,4 s | Introdução a um tutorial de latência | Evite sugerir que o desempenho foi garantido. |
+| [07 · Fotos na nuvem](https://lucazolvr.github.io/redesigngts/#animacoes/upload) | 4,4 s | Confirmação de anexos recebidos | Aguarde o sucesso de todos os arquivos. |
+| [08 · Aula on-line](https://lucazolvr.github.io/redesigngts/#animacoes/aula) | 4,6 s | Abertura de um tutorial para escolas | Interrompa o movimento durante a leitura. |
+| [09 · Chamada de vídeo](https://lucazolvr.github.io/redesigngts/#animacoes/trabalho) | 4,3 s | Convite para suporte por vídeo | Informe o estado da câmera e do microfone em controles próprios. |
+| [10 · Suporte técnico](https://lucazolvr.github.io/redesigngts/#animacoes/suporte) | 4,5 s | Apresentação do canal de atendimento | Identifique o assistente e qualquer transferência para uma pessoa. |
+| [11 · Sem limite de dados](https://lucazolvr.github.io/redesigngts/#animacoes/ilimitada) | 4,8 s | Comparação de planos com franquia ilimitada | Mostre as condições e a velocidade do plano. |
+| [12 · Sempre conectado](https://lucazolvr.github.io/redesigngts/#animacoes/orbita) | 4 s | Abertura institucional da GTSnet | Para o estado real da conexão, mostre a leitura e seu horário. |
+
+**Reprodução.** A barra permite examinar o início, o fim e as transições. As setas mudam de cena fora dos controles de ajuste. A troca entre os temas preserva o instante e a velocidade. As opções de fundo, repetição e velocidade se aplicam à prévia. O SVG baixado mantém o ciclo original e a transparência.
+
+**Implementação.** Em `index.html`, `globoScenes` reúne descrição, orientação, cuidado e duração. A primeira animação reutiliza o SVG do chat. `globoPack` contém as outras onze em JSON compactado. A galeria só as descompacta quando é aberta. A prévia usa um escopo próprio para que gradientes e animações não interfiram no quadro. Os testes comparam o SHA-256 dos doze arquivos com os originais do kit.
+
 ### Barra do cabeçalho
 
 Os indicadores Fora do SLA, Sites em falha e SIMET parado mantêm os valores visíveis e mostram o nome ao receber foco ou ao passar o ponteiro. Cada um filtra o quadro. Em telas estreitas, um toque abre a lista de ações.
@@ -387,6 +410,7 @@ A entrada do projeto abre a visão geral. O menu lateral separa o estudo de UX d
 | #design-system | Inspecionar paleta, tipografia, forma e movimento |
 | #espacamento | Alternar densidade e simular a largura útil |
 | #componentes | Experimentar controles reais e consultar limites do medidor |
+| #animacoes | Reproduzir as 12 cenas, consultar os critérios de uso e baixar cada SVG |
 | #padroes | Conferir estados, conteúdo, regras dos indicadores e dados locais |
 | #acessibilidade | Calcular contraste e testar interações |
 | #icones | Buscar ícones e copiar o SVG |

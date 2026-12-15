@@ -1,6 +1,6 @@
 # Redesign GTS · Kanban de chamados
 
-**[Abrir demonstração online](https://lucazolvr.github.io/redesigngts/)** · [Ir direto ao Kanban](https://lucazolvr.github.io/redesigngts/#quadro) · **[Conversar com o Globo IA](https://lucazolvr.github.io/redesigngts/#chat)** · [Explorar o Design System](https://lucazolvr.github.io/redesigngts/#design-system)
+**[Abrir demonstração online](https://lucazolvr.github.io/redesigngts/)** · [Ir direto ao Kanban](https://lucazolvr.github.io/redesigngts/#quadro) · **[Conversar com o Globo IA](https://lucazolvr.github.io/redesigngts/#chat)** · [Galeria de animações](https://lucazolvr.github.io/redesigngts/#animacoes) · [Explorar o Design System](https://lucazolvr.github.io/redesigngts/#design-system)
 
 **Como distinguir uma escola sem conexão de uma ordem de serviço que continua aberta depois que a rede voltou?** O Conecta é um protótipo de atendimento escolar que separa três sinais no cartão de cada ordem de serviço (OS) — prioridade, prazo e recuperação da rede.
 
@@ -32,6 +32,7 @@ No Windows, se o comando `python` estiver indisponível, use `py -m http.server 
 | Quadro de chamados | [Kanban](http://127.0.0.1:8000/#quadro) |
 | Assistente de chamados | [Globo IA](http://127.0.0.1:8000/#chat) |
 | Ocorrência do estudo de caso | [OS 900009](http://127.0.0.1:8000/#os-900009) |
+| Animações do mascote | [Galeria do Globo](http://127.0.0.1:8000/#animacoes) |
 | Biblioteca visual | [Design System](http://127.0.0.1:8000/#design-system) |
 
 Use **Ctrl + C** no terminal para encerrar o servidor. Para avaliar persistência e cópia de conteúdo, prefira o servidor local e mantenha o mesmo endereço entre as sessões.
@@ -48,6 +49,16 @@ Use **Ctrl + C** no terminal para encerrar o servidor. Para avaliar persistênci
 4. Use **Vincular OS**, procure **Vila Aurora** e selecione a #900009. Envie sem texto para receber o resumo. Escolha **Rascunhar nota** e revise o texto antes de copiar. A consulta não grava nada na ficha.
 
 **Enter** envia e **Shift + Enter** cria uma linha. Em **Conversas**, busque, retome ou exclua o histórico. São mantidas até 12 conversas de 30 perguntas cada neste navegador. Cada resposta retrata o momento da consulta. Pergunte novamente para ver alterações no quadro. Use apenas dados fictícios.
+
+## Galeria do Globo
+
+[Explore as 12 animações da GTSnet](https://lucazolvr.github.io/redesigngts/#animacoes) em **Design System → Animações do Globo**. Cada cena explica quando usá-la e que interpretação evitar. Em [Fotos na nuvem](https://lucazolvr.github.io/redesigngts/#animacoes/upload), por exemplo, a marca de confirmação só faz sentido depois que a equipe recebe todos os anexos.
+
+- Selecione uma miniatura ou use **←** e **→**. Em **Buscar no guia**, digite o nome de uma cena para abri-la diretamente.
+- Pause, reinicie, ajuste a velocidade ou escolha um instante na barra de reprodução. Os três fundos permitem conferir o contraste e a transparência.
+- **Copiar link** compartilha a cena atual. **Baixar SVG** salva a animação original em fundo transparente. **Imprimir guia** inclui as orientações das doze cenas.
+
+A galeria está incorporada ao HTML e funciona offline em navegadores modernos com `DecompressionStream`. A prévia respeita a preferência de movimento reduzido. [Consulte a tabela de uso das cenas](DESIGN.md#animações-do-globo).
 
 ## Roteiro de avaliação
 
@@ -93,6 +104,7 @@ A página inicial abre a documentação. Use **Buscar no guia** ou **Ctrl/Cmd + 
 | Decisões e pesquisa | `#decisoes` · `#validacao` | Doze decisões, dez heurísticas, protocolo e ficha de teste em CSV |
 | Fundamentos | `#design-system` · `#espacamento` | Cores, tipografia, formas, movimento e simulador de densidade |
 | Interface | `#componentes` · `#padroes` | Controles interativos, estados, formulários e regras dos indicadores |
+| Mascote | `#animacoes` | Doze cenas com aplicação, cuidados, controle de reprodução e SVG original |
 | Acessibilidade | `#acessibilidade` | Contraste nos dois temas, teclado, toque e pontos de revisão |
 | Implementação | `#icones` · `#tokens` | Pesquisa e cópia de SVG, exportação de variáveis CSS e JSON |
 | Bibliografia | `#referencias` | Fontes comentadas, evidências e glossário |
@@ -128,7 +140,7 @@ A etapa também pode ser alterada no painel sem arrastar o cartão. Para transfe
 | [DESIGN.md](DESIGN.md) | Referência de estilos, componentes, pontos de quebra e revisão visual |
 | [PRODUCT.md](PRODUCT.md) | Público, escopo, regras e cenários de aceitação |
 | [docs/comparativo.svg](docs/comparativo.svg) | Ilustração do antes e depois exibida neste README |
-| [tests/kanban.test.mjs](tests/kanban.test.mjs) | Verificações de sintaxe, dados, SLA, medidor, rotas do guia e consultas do Globo |
+| [tests/kanban.test.mjs](tests/kanban.test.mjs) | Verificações de sintaxe, dados, SLA, medidor, rotas do guia, consultas do Globo e integridade das 12 animações |
 
 Para editar a interface, procure `card()`, `meter()` e `orderForm()` em `index.html`. As respostas do assistente são calculadas por `globoReply()`. As ordens iniciais ficam em `demo` e as páginas do guia em `pages`. Ao alterar um ponto de quebra, confira também `calc()` e a tabela correspondente em [DESIGN.md](DESIGN.md).
 
@@ -144,7 +156,7 @@ Para revisar uma mudança visual, execute o roteiro de avaliação nos dois tema
 
 ## Referências e créditos
 
-- O [Globo da GTSnet](https://gtsnet.com.br/) usa as cenas vetoriais **Boas-vindas** e **Suporte técnico** do kit fornecido para o projeto. A primeira toca uma vez ao abrir a tela, respeitando a preferência de movimento reduzido. Um quadro estático da segunda identifica as respostas. A inclusão do mascote nesta demonstração não concede licença de uso da marca.
+- A galeria do [Globo da GTSnet](https://gtsnet.com.br/) reúne as 12 animações vetoriais do kit fornecido para o projeto. No chat, **Boas-vindas** toca uma vez e uma pose de **Suporte técnico** identifica as respostas. A inclusão do mascote nesta demonstração não concede licença de uso da marca.
 
 - [Jakob Nielsen · 10 Usability Heuristics](https://www.nngroup.com/articles/ten-usability-heuristics/) e [Progressive Disclosure](https://www.nngroup.com/articles/progressive-disclosure/) orientam a análise da hierarquia e das ações secundárias.
 - [IBM Carbon · Spacing](https://carbondesignsystem.com/elements/spacing/overview/) apresenta uma abordagem para escalas de espaçamento.
